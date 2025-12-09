@@ -1,6 +1,6 @@
 # Kinect v2 Applications
 
-A collection of Python applications for capturing and visualizing data from Microsoft Kinect v2, including color frames, depth maps, body skeleton tracking, stick figure animation, interactive paint canvas, mixed reality ring collector game, competitive hand-on-ring challenge game, and top-down ice hockey game.
+A collection of Python applications for capturing and visualizing data from Microsoft Kinect v2, including color frames, depth maps, body skeleton tracking, stick figure animation, interactive paint canvas, mixed reality ring collector game, competitive hand-on-ring challenge game, top-down ice hockey game, and 3D object scanning.
 
 ## Features
 
@@ -13,6 +13,7 @@ A collection of Python applications for capturing and visualizing data from Micr
 - **Ring Collector Game**: Mixed reality game where players collect gold rings overlaid on live Kinect video feed, featuring body shadow tracking, timer, and automatic game reset
 - **Hand on Ring Game**: Competitive elimination game where players must keep their hands on moving colored rings, with single-player challenge mode and progressive difficulty
 - **Ice Hockey Game**: Top-down mixed reality hockey game where your body acts as a paddle to hit a puck, featuring transparent rink overlay, physics-based puck movement, goal scoring, and real-time body tracking
+- **3D Scanner**: Object scanning application that captures depth data and generates 3D point cloud models exportable to Blender (OBJ/PLY formats)
 
 ## Requirements
 
@@ -207,6 +208,48 @@ The application will:
 
 **Note**: Stand in front of the Kinect sensor and move your body to control the paddle. The game uses your feet position (or spine base) to determine your location on the rink. Move left/right to move the paddle horizontally, and move forward/backward to move it vertically on the rink. Hit the puck to send it flying! The puck slides with low friction like real ice hockey. Score by getting the puck into either goal area. The transparent rink allows you to see your environment while playing.
 
+### 3D Scanner
+
+Run the 3D scanner application:
+```bash
+python kinect_v2_3d_scanner.py
+```
+
+The application will:
+- Initialize the Kinect v2 sensor (color video and depth)
+- Display depth visualization and color camera feed
+- Capture depth frames and convert them to 3D point clouds
+- Accumulate points from multiple frames for complete object scanning
+- Export point clouds to OBJ or PLY format for import into Blender
+- Press **SPACE** to start/stop scanning
+- Press **'s'** to save as OBJ format
+- Press **'p'** to save as PLY format
+- Press **'c'** to clear the point cloud
+- Press **ESC** to quit
+
+**Scanner Features**:
+- **Real-Time Depth Capture**: Live depth visualization with scanning status overlay
+- **3D Point Cloud Generation**: Converts depth pixels to 3D coordinates using camera intrinsics
+- **Color Mapping**: Optionally maps color camera data to point cloud for colored models
+- **Multi-Frame Accumulation**: Capture multiple frames by moving/rotating the object
+- **Export Formats**: Supports both OBJ and PLY formats (PLY recommended for better color support)
+- **Blender Compatible**: Exported files can be directly imported into Blender for editing
+- **Point Cloud Statistics**: Displays total points and frame count during scanning
+- **Downsampling Support**: Optional downsampling to reduce point cloud size
+
+**Usage Tips**:
+1. Place the object you want to scan in front of the Kinect (0.5m to 4.5m range)
+2. Press **SPACE** to start scanning
+3. Slowly rotate or move the object to capture it from multiple angles
+4. Press **SPACE** again to stop scanning
+5. Press **'p'** to save as PLY (recommended) or **'s'** for OBJ format
+6. Import the saved file into Blender:
+   - For PLY: File > Import > Stanford (.ply)
+   - For OBJ: File > Import > Wavefront (.obj)
+7. Colors are automatically included in PLY format
+
+**Note**: The scanner captures depth data and converts it to 3D coordinates. For best results, ensure good lighting and place objects within the Kinect's depth range (0.5-4.5 meters). Rotating the object slowly during scanning helps capture all sides. The point cloud accumulates points from all captured frames, so you can build up a complete 3D model over time.
+
 ## Dependencies
 
 - `pykinect2`: Python wrapper for Kinect v2 SDK
@@ -225,7 +268,8 @@ kinectApps/
 ├── kinect_v2_paint_canvas.py   # Interactive paint canvas with particle physics
 ├── kinect_v2_ring_collector.py # Ring collector game with mixed reality and body tracking
 ├── kinect_v2_hand_on_ring.py   # Competitive hand-on-ring challenge game
-└── kinect_v2_hockey.py         # Top-down ice hockey game with transparent rink overlay
+├── kinect_v2_hockey.py         # Top-down ice hockey game with transparent rink overlay
+└── kinect_v2_3d_scanner.py     # 3D object scanner with OBJ/PLY export for Blender
 ```
 
 ## Notes
@@ -295,6 +339,19 @@ kinectApps/
   - Paddle shows movement direction indicator for visual feedback
   - Tracks first detected body as player paddle
   - Uses Kinect color, depth, and body tracking simultaneously
+- **kinect_v2_3d_scanner.py**:
+  - 3D object scanning application using Kinect v2 depth sensor
+  - Converts depth frames to 3D point clouds using camera intrinsics
+  - Accumulates points from multiple frames for complete object capture
+  - Supports color mapping from RGB camera to point cloud
+  - Exports to OBJ and PLY formats (PLY recommended for color support)
+  - Blender-compatible output files
+  - Real-time depth visualization with scanning status
+  - Point cloud statistics (total points, frame count)
+  - Optional downsampling to reduce point cloud size
+  - Depth range filtering (0.5m to 4.5m)
+  - Interactive controls: SPACE to start/stop, 's' for OBJ, 'p' for PLY, 'c' to clear
+  - Uses Kinect color and depth frames simultaneously
 
 ## Troubleshooting
 
